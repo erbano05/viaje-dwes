@@ -330,3 +330,101 @@ tr:has(td):hover {
 tr:last-child td {
     border-bottom: none;
 }
+
+/* =========================================
+   Formularios (Estilos puros por etiqueta HTML)
+   ========================================= */
+
+form {
+    width: 100%;
+    max-width: 34rem;
+    margin: 1.5rem 0;
+    padding: 1.6rem 1.8rem;
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: 0.6rem;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 1.1rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secundario);
+}
+
+/* El primer label del formulario no necesita margen superior */
+form > label:first-of-type {
+    margin-top: 0;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem 0.95rem;
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-size: 1rem;
+    color: var(--tinta);
+    background-color: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: 0.35rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9e968c;
+    font-size: 0.94rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    background-color: var(--papel-2);
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+}
+
+/* Botón de envío */
+button,
+input[type="submit"] {
+    margin-top: 1.6rem;
+    padding: 0.85rem 1.5rem;
+    align-self: flex-start;
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f9f7f4;
+    background-color: var(--primario);
+    border: 1px solid var(--primario);
+    border-radius: 0.35rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: var(--acento);
+    border-color: var(--acento);
+}
+
+/* Avisos de validación de Laravel (@error ... @enderror) sin usar clases */
+form small,
+form span,
+form p {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--acento);
+}

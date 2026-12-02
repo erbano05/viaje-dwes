@@ -20,6 +20,7 @@
         <nav class="menu">
             <a href="{{ route('inicio') }}">Inicio</a>
             <a href="{{ route('tarifas') }}">Tarifas</a>
+            <a href="{{ route('encargo.crear') }}">Encargo</a>
         </nav>
     </header>
 
