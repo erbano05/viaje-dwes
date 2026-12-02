@@ -1,0 +1,332 @@
+:root {
+    /* Paleta Editorial / Boutique de Moda */
+    --tinta: #141414;          /* Negro carbón profundo para textos */
+    --papel: #f9f7f4;          /* Blanco hueso / crudo suave */
+    --papel-2: #ffffff;        /* Blanco puro para tarjetas y escaparates */
+    --primario: #1a1a1a;       /* Negro editorial para barra y acentos fuertes */
+    --secundario: #4a453e;     /* Topo / marrón grisáceo elegante */
+    --acento: #b5654b;         /* Terracota / cuero suave para ofertas y detalles */
+    --oro: #c5a059;            /* Dorado champán sutil */
+    --linea: #e5e0d8;          /* Borde sutil tipo hilo/costura */
+    --sombra: 0 18px 40px rgba(20, 20, 20, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--tinta);
+    background:
+        radial-gradient(900px 420px at -10% -10%, rgba(181, 101, 75, 0.08), transparent 55%),
+        radial-gradient(700px 380px at 110% 0%, rgba(26, 26, 26, 0.05), transparent 50%),
+        var(--papel);
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+a { color: inherit; }
+
+/* Barra de navegación */
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 6vw;
+    background: var(--primario);
+    color: #f9f7f4;
+}
+
+.marca {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.05;
+}
+
+.marca strong {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 560;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+}
+
+.marca span {
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oro);
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.35rem;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #f9f7f4;
+    padding: 0.2rem 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    border-bottom-color: var(--acento);
+}
+
+/* Contenedor principal */
+.pagina {
+    width: min(1100px, calc(100% - 8vw));
+    margin: 2.5rem auto 3.5rem;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.8rem;
+    align-items: start;
+}
+
+/* Sección de campaña / portada */
+.presentacion h1 {
+    margin: 0.35rem 0 0.8rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+}
+
+.kicker {
+    margin: 0;
+    color: var(--acento);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.presentacion p {
+    max-width: 38rem;
+    margin: 0 0 1.4rem;
+    font-size: 1.1rem;
+    color: #3a3734;
+}
+
+/* Adaptado como etiqueta colgante o sello de colección */
+.sello {
+    width: 6.4rem;
+    height: 6.4rem;
+    margin-top: 0.8rem;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border: 1.5px solid var(--tinta);
+    border-radius: 50%;
+    color: var(--tinta);
+    transform: rotate(-6deg);
+    font-family: "Fraunces", Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    padding: 0.5rem;
+}
+
+/* Escaparate / Catálogo de prendas */
+.tablero {
+    background: var(--papel-2);
+    border: 1px solid var(--linea);
+    border-radius: 0.6rem; /* Bordes más rectos y sofisticados */
+    box-shadow: var(--sombra);
+    padding: 1.5rem 1.5rem 1.2rem;
+}
+
+.tablero h2 {
+    margin: 0 0 1rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.carta {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.producto {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.85rem 0.4rem;
+    border-top: 1px solid var(--linea);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+a.producto:hover {
+    background: rgba(181, 101, 75, 0.05);
+}
+
+/* Adaptado para mostrar la talla (S, M, L) o referencia de prenda */
+.codigo {
+    min-width: 2.2rem;
+    height: 2.2rem;
+    padding: 0 0.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.25rem;
+    border: 1px solid var(--linea);
+    background: var(--papel);
+    color: var(--tinta);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.nombre {
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+/* Clase extra opcional para subtítulo de prenda (ej. "100% Lino · Crudo") */
+.detalle-prenda {
+    display: block;
+    font-size: 0.82rem;
+    color: #756e65;
+    font-weight: 400;
+}
+
+.precio {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--tinta);
+}
+
+/* Clase extra opcional para precios rebajados */
+.precio.oferta {
+    color: var(--acento);
+    font-weight: 600;
+}
+
+.nota {
+    margin: 1rem 0 0;
+    color: #756e65;
+    font-size: 0.88rem;
+}
+
+/* Pie de página */
+.pie {
+    padding: 1.5rem 6vw 1.8rem;
+    color: #d6cfc7;
+    font-size: 0.9rem;
+    background-color: var(--primario);
+}
+
+.pie strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    .barra { align-items: flex-start; flex-direction: column; }
+    .pagina { grid-template-columns: 1fr; margin-top: 1.5rem; }
+}
+
+/* =========================================
+   Tablas (Estilos puros por etiqueta HTML)
+   ========================================= */
+
+table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    border: 1px solid var(--linea);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    background: var(--papel-2);
+    box-shadow: var(--sombra);
+    text-align: left;
+    font-size: 0.98rem;
+}
+
+/* Anula el atributo border="1" del HTML */
+table[border] {
+    border: 1px solid var(--linea);
+}
+
+table[border] th,
+table[border] td {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+}
+
+/* Cabecera (funciona tanto con <thead> como directamente con <tr><th>) */
+th {
+    padding: 0.9rem 1.2rem;
+    background-color: var(--papel);
+    border-bottom: 1.5px solid var(--tinta);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secundario);
+}
+
+/* Celdas de datos */
+td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--linea);
+    color: var(--tinta);
+}
+
+/* Primera columna: tipografía editorial destacada */
+td:first-child {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    color: var(--primario);
+}
+
+/* Última columna (solo si hay más de una columna en la fila) */
+th:last-child:not(:first-child),
+td:last-child:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+td:last-child:not(:first-child) {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--secundario);
+}
+
+td:last-child {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.15rem;
+    color: var(--secundario);
+}
+
+/* Efecto hover en las filas de datos (evita afectar a la fila de cabecera) */
+tr:has(td) {
+    transition: background-color 0.18s ease;
+}
+
+tr:has(td):hover {
+    background-color: rgba(181, 101, 75, 0.05);
+}
+
+/* Quita el borde inferior de la última fila */
+tr:last-child td {
+    border-bottom: none;
+}
