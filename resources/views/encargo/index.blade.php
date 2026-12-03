@@ -22,7 +22,9 @@
 
     <label for="cantidad">Cantidad</label>
     <input type="number" id="cantidad" placeholder="De 1 a 4" name="cantidad" value="{{ old('cantidad') }}">
-
+    @error('cantidad')
+        <p>{{ $message }}</p>
+    @enderror
     <button>Enviar</button>
 </form>
 @endsection
